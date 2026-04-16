@@ -1,0 +1,133 @@
+{
+  "colorScheme": "dark",
+  "fonts": [
+    {
+      "family": "Rajdhani",
+      "role": "heading"
+    },
+    {
+      "family": "Orbitron",
+      "role": "display"
+    }
+  ],
+  "colors": {
+    "primary": "#C91D1D",
+    "secondary": "#270D0D",
+    "accent": "#C91D1D",
+    "background": "#0A0A0A",
+    "textPrimary": "#EDE9E9",
+    "link": "#321B1B"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Rajdhani",
+      "heading": "Rajdhani"
+    },
+    "fontStacks": {
+      "heading": [
+        "Orbitron",
+        "sans-serif"
+      ],
+      "body": [
+        "Rajdhani",
+        "sans-serif"
+      ],
+      "paragraph": [
+        "Rajdhani",
+        "sans-serif"
+      ]
+    },
+    "fontSizes": {
+      "h1": "60px",
+      "h2": "30px",
+      "body": "20px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "6px"
+  },
+  "components": {
+    "buttonPrimary": {
+      "background": "#C91D1D",
+      "textColor": "#FAFAFA",
+      "borderRadius": "6px",
+      "borderRadiusCorners": {
+        "topLeft": "6px",
+        "topRight": "6px",
+        "bottomRight": "6px",
+        "bottomLeft": "6px"
+      },
+      "shadow": "rgba(201, 29, 29, 0.15) 0px 0px 10px 0px, rgba(201, 29, 29, 0.08) 0px 0px 30px 0px"
+    },
+    "buttonSecondary": {
+      "background": "transparent",
+      "textColor": "#EDE9E9",
+      "borderColor": "#561212",
+      "borderRadius": "6px",
+      "borderRadiusCorners": {
+        "topLeft": "6px",
+        "topRight": "6px",
+        "bottomRight": "6px",
+        "bottomLeft": "6px"
+      },
+      "shadow": "none"
+    }
+  },
+  "images": {
+    "logo": "https://ofa-web.netlify.app/logo.webp",
+    "favicon": "https://ofa-web.netlify.app/logo.webp",
+    "ogImage": "/banner.webp",
+    "logoHref": "File saved at: attached_assets/logoHref.html",
+    "logoAlt": "Out Of Area"
+  },
+  "__llm_logo_reasoning": {
+    "selectedIndex": 7,
+    "reasoning": "Selected #7 because it is visible, located in the header, matches the favicon, and has the alt text 'Out Of Area', which aligns with the brand name.",
+    "confidence": 0.95,
+    "source": "llm"
+  },
+  "__llm_button_reasoning": {
+    "primary": {
+      "index": 8,
+      "text": "انضم الآن",
+      "reasoning": "Button #8 has a vibrant red/orange background (#C91D1D), which is the brand color, and the text 'انضم الآن' (Join Now) is action-oriented, making it the primary CTA."
+    },
+    "secondary": {
+      "index": 9,
+      "text": "استكشف الممالك",
+      "reasoning": "Button #9 has a transparent background with a border, making it a suitable secondary button as it contrasts with the primary button's vibrant color."
+    },
+    "confidence": 0.95
+  },
+  "personality": {
+    "tone": "bold",
+    "energy": "high",
+    "targetAudience": "Arabic-speaking gamers or community members"
+  },
+  "designSystem": {
+    "framework": "tailwind",
+    "componentLibrary": ""
+  },
+  "confidence": {
+    "buttons": 0.95,
+    "colors": 0.9,
+    "overall": 0.925
+  },
+  "__llm_metadata": {
+    "logoSelection": {
+      "llmCalled": true,
+      "llmSucceeded": true,
+      "finalSource": "llm",
+      "rawLogoSelection": {
+        "selectedLogoIndex": 7,
+        "selectedLogoReasoning": "Selected #7 because it is visible, located in the header, matches the favicon, and has the alt text 'Out Of Area', which aligns with the brand name.",
+        "confidence": 0.95
+      }
+    },
+    "buttonClassification": {
+      "llmCalled": true,
+      "llmSucceeded": true
+    }
+  }
+}

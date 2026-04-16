@@ -1,22 +1,32 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: M92 Kingdoms API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: members
+    description: Member operations
+  - name: kingdoms
+    description: Kingdom operations
+  - name: leaderboard
+    description: Leaderboard operations
+  - name: applications
+    description: Application operations
+  - name: minigames
+    description: Mini-game operations
+  - name: stats
+    description: Stats and summary operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +34,228 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /members:
+    get:
+      operationId: listMembers
+      tags: [members]
+      summary: List all members
+      parameters:
+        - name: role
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of members
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Member"
+    post:
+      operationId: createMember
+      tags: [members]
+      summary: Create a member
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMemberRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Member"
+
+  /members/top-admins:
+    get:
+      operationId: listTopAdmins
+      tags: [members]
+      summary: Get top admins
+      responses:
+        "200":
+          description: Top admins list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Member"
+
+  /members/top-members:
+    get:
+      operationId: listTopMembers
+      tags: [members]
+      summary: Get top members
+      responses:
+        "200":
+          description: Top members list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Member"
+
+  /kingdoms:
+    get:
+      operationId: listKingdoms
+      tags: [kingdoms]
+      summary: List all kingdoms
+      responses:
+        "200":
+          description: List of kingdoms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Kingdom"
+    post:
+      operationId: createKingdom
+      tags: [kingdoms]
+      summary: Create a kingdom
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateKingdomRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Kingdom"
+
+  /kingdoms/{id}:
+    get:
+      operationId: getKingdom
+      tags: [kingdoms]
+      summary: Get kingdom by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Kingdom detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Kingdom"
+
+  /leaderboard:
+    get:
+      operationId: getLeaderboard
+      tags: [leaderboard]
+      summary: Get leaderboard
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Leaderboard entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LeaderboardEntry"
+
+  /applications:
+    get:
+      operationId: listApplications
+      tags: [applications]
+      summary: List applications
+      responses:
+        "200":
+          description: Applications list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Application"
+    post:
+      operationId: submitApplication
+      tags: [applications]
+      summary: Submit a join application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitApplicationRequest"
+      responses:
+        "201":
+          description: Application submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+
+  /minigames:
+    get:
+      operationId: listMinigames
+      tags: [minigames]
+      summary: List minigames
+      responses:
+        "200":
+          description: Minigames list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Minigame"
+
+  /stats/summary:
+    get:
+      operationId: getSummaryStats
+      tags: [stats]
+      summary: Get summary statistics
+      responses:
+        "200":
+          description: Summary stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SummaryStats"
+
+  /stats/activity:
+    get:
+      operationId: getRecentActivity
+      tags: [stats]
+      summary: Get recent activity feed
+      responses:
+        "200":
+          description: Recent activity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +266,289 @@ components:
       required:
         - status
 
+    Member:
+      type: object
+      properties:
+        id:
+          type: integer
+        discordId:
+          type: string
+        username:
+          type: string
+        displayName:
+          type: string
+        role:
+          type: string
+          enum: [admin, moderator, member, vip]
+        kingdomId:
+          type: integer
+          nullable: true
+        points:
+          type: integer
+        rank:
+          type: integer
+        avatarUrl:
+          type: string
+          nullable: true
+        joinedAt:
+          type: string
+          format: date-time
+        isActive:
+          type: boolean
+      required:
+        - id
+        - discordId
+        - username
+        - displayName
+        - role
+        - points
+        - rank
+        - isActive
+        - joinedAt
+
+    CreateMemberRequest:
+      type: object
+      properties:
+        discordId:
+          type: string
+        username:
+          type: string
+        displayName:
+          type: string
+        role:
+          type: string
+          enum: [admin, moderator, member, vip]
+        avatarUrl:
+          type: string
+          nullable: true
+      required:
+        - discordId
+        - username
+        - displayName
+        - role
+
+    Kingdom:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        color:
+          type: string
+        emblemUrl:
+          type: string
+          nullable: true
+        leaderId:
+          type: integer
+          nullable: true
+        leaderName:
+          type: string
+          nullable: true
+        memberCount:
+          type: integer
+        power:
+          type: integer
+        territory:
+          type: string
+        mapX:
+          type: number
+        mapY:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - description
+        - color
+        - memberCount
+        - power
+        - territory
+        - mapX
+        - mapY
+        - createdAt
+
+    CreateKingdomRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        color:
+          type: string
+        territory:
+          type: string
+        mapX:
+          type: number
+        mapY:
+          type: number
+      required:
+        - name
+        - description
+        - color
+        - territory
+        - mapX
+        - mapY
+
+    LeaderboardEntry:
+      type: object
+      properties:
+        rank:
+          type: integer
+        memberId:
+          type: integer
+        username:
+          type: string
+        displayName:
+          type: string
+        avatarUrl:
+          type: string
+          nullable: true
+        kingdomName:
+          type: string
+          nullable: true
+        points:
+          type: integer
+        wins:
+          type: integer
+        role:
+          type: string
+      required:
+        - rank
+        - memberId
+        - username
+        - displayName
+        - points
+        - wins
+        - role
+
+    Application:
+      type: object
+      properties:
+        id:
+          type: integer
+        discordId:
+          type: string
+        username:
+          type: string
+        reason:
+          type: string
+        experience:
+          type: string
+        status:
+          type: string
+          enum: [pending, approved, rejected]
+        submittedAt:
+          type: string
+          format: date-time
+        reviewedAt:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+        - id
+        - discordId
+        - username
+        - reason
+        - experience
+        - status
+        - submittedAt
+
+    SubmitApplicationRequest:
+      type: object
+      properties:
+        discordId:
+          type: string
+        username:
+          type: string
+        reason:
+          type: string
+        experience:
+          type: string
+      required:
+        - discordId
+        - username
+        - reason
+        - experience
+
+    Minigame:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+        reward:
+          type: string
+        isActive:
+          type: boolean
+        participants:
+          type: integer
+        iconUrl:
+          type: string
+          nullable: true
+      required:
+        - id
+        - title
+        - description
+        - type
+        - reward
+        - isActive
+        - participants
+
+    SummaryStats:
+      type: object
+      properties:
+        totalMembers:
+          type: integer
+        totalKingdoms:
+          type: integer
+        totalAdmins:
+          type: integer
+        activeMinigames:
+          type: integer
+        pendingApplications:
+          type: integer
+        topKingdomName:
+          type: string
+        topMemberName:
+          type: string
+      required:
+        - totalMembers
+        - totalKingdoms
+        - totalAdmins
+        - activeMinigames
+        - pendingApplications
+
+    ActivityItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+        message:
+          type: string
+        username:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        icon:
+          type: string
+      required:
+        - id
+        - type
+        - message
+        - username
+        - timestamp
+        - icon
